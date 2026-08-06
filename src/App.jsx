@@ -57,6 +57,8 @@ const FAULT_CODE_MAP = {
   },
 };
 
+API_URL = "https://mlbackend-production-9c62.up.railway.app";
+
 export default function PredictiveMaintenance() {
   // --- Form state ---
   const [type, setType] = useState(1);
@@ -161,7 +163,7 @@ export default function PredictiveMaintenance() {
     try {
       setLoading(true);
 
-      const response = await fetch("http://127.0.0.1:5000/predict", {
+      const response = await fetch(`${API_URL}/predict`, {
         method: "POST",
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify(payload),
@@ -193,7 +195,7 @@ export default function PredictiveMaintenance() {
       refreshCharts();
     } catch (error) {
       console.error("Connection Error:", error);
-      alert("Failed to connect to the backend server at http://127.0.0.1:5000.");
+      alert(`Failed to connect to the backend server at ${API_URL}.`);
     } finally {
       setLoading(false);
     }
