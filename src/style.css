@@ -1,0 +1,381 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap');
+
+:root {
+    --bg-main: #0b1329;
+    --bg-card: #111c3a;
+    --bg-input: #1a284e;
+    --accent-blue: #2563eb;
+    --text-primary: #f8fafc;
+    --text-secondary: #94a3b8;
+    --healthy-color: #10b981;
+    --failure-color: #ef4444;
+    --border-color: #1e2d53;
+}
+
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+    font-family: 'Inter', system-ui, -apple-system, sans-serif;
+}
+
+html,
+body {
+    height: 100%;
+}
+
+body {
+    background-color: var(--bg-main);
+    color: var(--text-primary);
+    min-height: 100vh;
+}
+
+/* React mounts everything inside #root, so the flex layout that used to
+   live on <body> (with <aside> and <main> as direct children) needs to
+   live on #root instead. */
+#root {
+    display: flex;
+    min-height: 100vh;
+}
+
+/* Sidebar Design */
+aside {
+    width: 240px;
+    background-color: #0d1733;
+    border-right: 1px solid var(--border-color);
+    padding: 24px 16px;
+    display: flex;
+    flex-direction: column;
+    gap: 30px;
+}
+
+.logo {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    font-size: 1.1rem;
+    font-weight: 700;
+    color: var(--text-primary);
+}
+
+.logo i {
+    color: var(--accent-blue);
+    font-size: 1.4rem;
+}
+
+.menu {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+}
+
+.menu-item {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 12px 16px;
+    color: var(--text-secondary);
+    text-decoration: none;
+    border-radius: 8px;
+    font-size: 0.9rem;
+    transition: 0.2s;
+}
+
+.menu-item.active,
+.menu-item:hover {
+    background-color: var(--accent-blue);
+    color: #ffffff;
+}
+
+/* Main Content Layout */
+main {
+    flex: 1;
+    padding: 24px;
+    overflow-y: auto;
+    display: flex;
+    flex-direction: column;
+    gap: 24px;
+}
+
+.header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.user-profile {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    font-size: 0.9rem;
+}
+
+/* Grid Layout System */
+.top-grid {
+    display: grid;
+    grid-template-columns: 1fr 1.2fr;
+    gap: 20px;
+}
+
+.card {
+    background-color: var(--bg-card);
+    border: 1px solid var(--border-color);
+    border-radius: 12px;
+    padding: 20px;
+    min-width: 0;
+}
+
+/* ApexCharts renders an SVG sized to its container at mount time. Without
+   these, the chart card can be forced wider than its grid column (grid
+   blowout), and the chart itself won't shrink to match on smaller screens. */
+.chart-container {
+    width: 100%;
+    overflow: hidden;
+}
+
+.card-header {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin-bottom: 20px;
+}
+
+.badge-num {
+    background: var(--accent-blue);
+    color: white;
+    width: 24px;
+    height: 24px;
+    border-radius: 6px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 0.8rem;
+    font-weight: bold;
+}
+
+/* Inputs Form Style */
+.form-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 14px;
+}
+
+.form-group {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+}
+
+.form-group label {
+    font-size: 0.8rem;
+    color: var(--text-secondary);
+}
+
+.form-group input,
+.form-group select {
+    background-color: var(--bg-input);
+    border: 1px solid var(--border-color);
+    color: var(--text-primary);
+    padding: 10px 12px;
+    border-radius: 6px;
+    outline: none;
+    font-size: 0.85rem;
+}
+
+.btn-predict {
+    grid-column: span 2;
+    background-color: var(--accent-blue);
+    color: white;
+    border: none;
+    padding: 12px;
+    border-radius: 8px;
+    font-weight: bold;
+    cursor: pointer;
+    margin-top: 10px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    transition: 0.2s;
+}
+
+.btn-predict:hover {
+    opacity: 0.9;
+}
+
+/* Status & Results Panel */
+.status-container {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 16px;
+    height: 100%;
+}
+
+.status-box {
+    height: 300px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    background: #0e172e;
+    border-radius: 10px;
+    padding: 20px;
+    border: 1px solid var(--border-color);
+    min-width: 0;
+    overflow: hidden;
+}
+
+.status-circle {
+    width: 80px;
+    height: 80px;
+    border-radius: 50%;
+    background: rgba(16, 185, 129, 0.1);
+    border: 2px solid var(--healthy-color);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 2rem;
+    color: var(--healthy-color);
+    margin-bottom: 12px;
+}
+
+.status-text {
+    font-size: 1.2rem;
+    font-weight: bold;
+    color: var(--healthy-color);
+    text-align: center;
+    overflow-wrap: break-word;
+    word-break: break-word;
+}
+
+.metrics-sub {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+}
+
+.metric-card {
+    background: #0e172e;
+    padding: 14px;
+    border-radius: 8px;
+    border: 1px solid var(--border-color);
+    min-width: 0;
+    overflow: hidden;
+}
+
+.metric-val {
+    font-size: 1.5rem;
+    font-weight: bold;
+    color: var(--healthy-color);
+    margin-top: 4px;
+}
+
+/* Lower Overview Grid */
+.bottom-grid {
+    display: grid;
+    grid-template-columns: 1fr 1.5fr;
+    gap: 20px;
+}
+
+/* ============================
+   Responsive: Mobile & Tablet
+   ============================ */
+
+/* Tablet: stack the two top cards, keep sidebar */
+@media (max-width: 1024px) {
+    .top-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .bottom-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .status-container {
+        grid-template-columns: 1fr 1fr;
+    }
+}
+
+/* Mobile: collapse sidebar into a top bar, single-column forms */
+@media (max-width: 768px) {
+    body {
+        flex-direction: column;
+    }
+
+    #root {
+        flex-direction: column;
+        min-height: 100%;
+    }
+
+    aside {
+        width: 100%;
+        flex-direction: row;
+        align-items: center;
+        justify-content: space-between;
+        padding: 12px 16px;
+        gap: 12px;
+        border-right: none;
+        border-bottom: 1px solid var(--border-color);
+    }
+
+    .menu {
+        flex-direction: row;
+        gap: 4px;
+        overflow-x: auto;
+    }
+
+    .menu-item {
+        padding: 8px 10px;
+        font-size: 0.8rem;
+        white-space: nowrap;
+    }
+
+    .menu-item span,
+    .logo span {
+        display: none;
+    }
+
+    main {
+        padding: 16px;
+        gap: 16px;
+    }
+
+    .header {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 8px;
+    }
+
+    .form-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .btn-predict {
+        grid-column: span 1;
+    }
+
+    .status-container {
+        grid-template-columns: 1fr;
+    }
+
+    .card {
+        padding: 16px;
+    }
+}
+
+/* Small phones: tighten spacing further */
+@media (max-width: 420px) {
+    .status-circle {
+        width: 64px;
+        height: 64px;
+        font-size: 1.5rem;
+    }
+
+    .metric-val {
+        font-size: 1.2rem;
+    }
+
+    .logo i {
+        font-size: 1.2rem;
+    }
+}
