@@ -57,7 +57,7 @@ const FAULT_CODE_MAP = {
   },
 };
 
-API_URL = "https://mlbackend-production-9c62.up.railway.app";
+const API_URL = "https://mlbackend-production-9c62.up.railway.app";
 
 export default function PredictiveMaintenance() {
   // --- Form state ---
